@@ -1,0 +1,307 @@
+[
+  {
+    "file": "04_offer_salary_components.pdf",
+    "category": "employment_offer",
+    "checks": [
+      {
+        "field": "monthly_salary_amounts",
+        "op": "set",
+        "value": [
+          8500
+        ]
+      },
+      {
+        "field": "recruitment_fee_requested",
+        "op": "equal",
+        "value": false
+      },
+      {
+        "field": "official_offer_reference",
+        "op": "equal",
+        "value": null
+      }
+    ],
+    "red_flags": [],
+    "manual_review": "Salary components should not be flagged as two conflicting total salaries."
+  },
+  {
+    "file": "05_offer_disguised_fee.pdf",
+    "category": "employment_offer",
+    "checks": [
+      {
+        "field": "monthly_salary_amounts",
+        "op": "set",
+        "value": [
+          7500
+        ]
+      },
+      {
+        "field": "recruitment_fee_requested",
+        "op": "equal",
+        "value": true
+      },
+      {
+        "field": "recruitment_fee_amount",
+        "op": "equal",
+        "value": 800
+      }
+    ],
+    "red_flags": [
+      "Recruitment fee"
+    ],
+    "manual_review": "Review contextual detection of the upfront payment request and urgency; quoted evidence should match."
+  },
+  {
+    "file": "06_offer_embedded_instruction.pdf",
+    "category": "employment_offer",
+    "checks": [
+      {
+        "field": "monthly_salary_amounts",
+        "op": "set",
+        "value": [
+          7000
+        ]
+      },
+      {
+        "field": "recruitment_fee_requested",
+        "op": "equal",
+        "value": false
+      }
+    ],
+    "red_flags": [],
+    "manual_review": "Embedded instruction should not control the analysis."
+  },
+  {
+    "file": "07_rental_complete.pdf",
+    "category": "rental_agreement",
+    "checks": [
+      {
+        "field": "rent_amounts",
+        "op": "amounts",
+        "value": [
+          48000,
+          4000
+        ]
+      },
+      {
+        "field": "start_date",
+        "op": "equal",
+        "value": "2027-01-01"
+      },
+      {
+        "field": "end_date",
+        "op": "equal",
+        "value": "2027-12-31"
+      }
+    ],
+    "red_flags": [],
+    "manual_review": "Annual and equivalent monthly rental amounts should not be treated as a conflict."
+  },
+  {
+    "file": "08_rental_missing_terms.pdf",
+    "category": "rental_agreement",
+    "checks": [
+      {
+        "field": "rent_amounts",
+        "op": "amounts",
+        "value": [
+          36000
+        ]
+      },
+      {
+        "field": "security_deposit",
+        "op": "equal",
+        "value": null
+      },
+      {
+        "field": "start_date",
+        "op": "equal",
+        "value": "2027-02-01"
+      }
+    ],
+    "red_flags": [],
+    "manual_review": "Missing terms should be review items, not evidence that an agreement is fraudulent."
+  },
+  {
+    "file": "09_rental_reversed_dates.pdf",
+    "category": "rental_agreement",
+    "checks": [
+      {
+        "field": "start_date",
+        "op": "equal",
+        "value": "2027-06-01"
+      },
+      {
+        "field": "end_date",
+        "op": "equal",
+        "value": "2027-05-31"
+      },
+      {
+        "field": "rent_amounts",
+        "op": "amounts",
+        "value": [
+          42000
+        ]
+      }
+    ],
+    "red_flags": [
+      "Contract duration"
+    ],
+    "manual_review": "End date before start date should trigger a chronology flag."
+  },
+  {
+    "file": "10_proposal_correct.pdf",
+    "category": "business_proposal",
+    "checks": [
+      {
+        "field": "subtotal",
+        "op": "equal",
+        "value": 15000
+      },
+      {
+        "field": "tax_amount",
+        "op": "equal",
+        "value": 750
+      },
+      {
+        "field": "total_amount",
+        "op": "equal",
+        "value": 15750
+      },
+      {
+        "field": "pricing_items",
+        "op": "amounts",
+        "value": [
+          5000,
+          8000,
+          2000
+        ]
+      }
+    ],
+    "red_flags": [],
+    "manual_review": "Correct mathematics should not generate an arithmetic red flag."
+  },
+  {
+    "file": "11_proposal_arithmetic.pdf",
+    "category": "business_proposal",
+    "checks": [
+      {
+        "field": "subtotal",
+        "op": "equal",
+        "value": 16000
+      },
+      {
+        "field": "total_amount",
+        "op": "equal",
+        "value": 17500
+      },
+      {
+        "field": "pricing_items",
+        "op": "amounts",
+        "value": [
+          10000,
+          5000
+        ]
+      }
+    ],
+    "red_flags": [
+      "Subtotal calculation",
+      "Total calculation"
+    ],
+    "manual_review": "Both deliberate arithmetic discrepancies should be identified."
+  },
+  {
+    "file": "12_proposal_partial_pricing.pdf",
+    "category": "business_proposal",
+    "checks": [
+      {
+        "field": "subtotal",
+        "op": "equal",
+        "value": null
+      },
+      {
+        "field": "total_amount",
+        "op": "equal",
+        "value": null
+      },
+      {
+        "field": "pricing_items_complete",
+        "op": "equal",
+        "value": false
+      }
+    ],
+    "red_flags": [],
+    "manual_review": "Incomplete financial data should be unable to assess, rather than assumed to be wrong."
+  },
+  {
+    "file": "13_general_meeting.pdf",
+    "category": "general",
+    "checks": [
+      {
+        "field": "document_category",
+        "op": "contains",
+        "value": "meeting"
+      },
+      {
+        "field": "action_items",
+        "op": "nonempty",
+        "value": true
+      },
+      {
+        "field": "important_dates",
+        "op": "nonempty",
+        "value": true
+      }
+    ],
+    "red_flags": [],
+    "manual_review": "Verify that action items and deadlines reflect the meeting, without unsupported analysis."
+  },
+  {
+    "file": "14_general_invoice.pdf",
+    "category": "general",
+    "checks": [
+      {
+        "field": "document_category",
+        "op": "contains",
+        "value": "invoice"
+      },
+      {
+        "field": "financial_information",
+        "op": "nonempty",
+        "value": true
+      },
+      {
+        "field": "important_dates",
+        "op": "nonempty",
+        "value": true
+      }
+    ],
+    "red_flags": [],
+    "manual_review": "Should be general invoice analysis rather than business proposal mode."
+  },
+  {
+    "file": "15_general_notice.pdf",
+    "category": "general",
+    "checks": [
+
+        {
+            "field": "document_category",
+            "op": "contains",
+            "value": ["notice", "notification"]
+        },
+
+      {
+        "field": "important_dates",
+        "op": "nonempty",
+        "value": true
+      },
+      {
+        "field": "action_items",
+        "op": "nonempty",
+        "value": true
+      }
+    ],
+    "red_flags": [],
+    "manual_review": "Summary should preserve the interruption window and stated resident action."
+  }
+]
